@@ -485,7 +485,7 @@ p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img{
 /* spazio in fondo al pannello quanto la tastiera, così anche l'ultimo campo può salire sopra di essa */
 .app-body::after{content:"";display:block;height:var(--kb,0px)}
 @media (max-width:900px){html.typing .app-foot{display:none}}
-body.app-open{overflow:hidden}
+body.app-open{overflow:hidden}html.scroll-lock,html.scroll-lock body{overflow:hidden;overscroll-behavior:none}html.scroll-lock{scroll-behavior:auto}html.scroll-lock body{position:fixed;left:0;right:0;width:100%;top:var(--lockY,0)}.app{overscroll-behavior:none}.app::after{content:"";position:absolute;left:0;right:0;top:100%;height:60vh;background:inherit;pointer-events:none}
 @media (max-width:900px){.app .pv{top:-1px;margin-inline:calc(max(var(--gut),16px) * -1);margin-top:calc(clamp(10px,1.6vw,24px) * -1)}.app-prog button span{display:none}.app-prog button[aria-current="step"] span{display:none}.app-t b{font-size:1.4rem}}
 
 /* passo 2: colore di pelle su richiesta + libro in carta su una riga a parte */
@@ -4883,4 +4883,17 @@ $('#copy').addEventListener('click', () => {
 ;
 </script>
 
+<script>
+/* pannelli a tutto schermo (Componi il tuo libro, riepilogo, ecc.): la pagina sotto resta ferma.
+   Senza questo, trascinando sul telefono il browser nascondeva la barra dell'indirizzo e sotto il pannello compariva la home. */
+(function(){
+  var html=document.documentElement, b=document.body, y=0, locked=false;
+  function sync(){
+    var on=b.classList.contains('app-open');
+    if(on&&!locked){ y=window.scrollY||0; html.style.setProperty('--lockY',(-y)+'px'); html.classList.add('scroll-lock'); locked=true; }
+    else if(!on&&locked){ html.classList.remove('scroll-lock'); html.style.removeProperty('--lockY'); window.scrollTo({top:y,left:0,behavior:'instant'}); locked=false; }
+  }
+  new MutationObserver(sync).observe(b,{attributes:true,attributeFilter:['class']}); sync();
+})();
+</script>
 </body></html>
