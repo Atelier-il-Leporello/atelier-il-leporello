@@ -4795,7 +4795,7 @@ $('#copy').addEventListener('click', () => {
   }
   F.addEventListener('input', upd); F.addEventListener('change', upd);
   $('#gFree').addEventListener('focus', () => { F.querySelector('[name=gamt][value=free]').checked = true; upd() });
-  const dt = $('#gDate'); dt.min = new Date().toISOString().slice(0, 10); dt.value = dt.min;
+  const dt = $('#gDate'), today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset()); dt.min = today.toISOString().slice(0, 10); dt.value = dt.min;
   F.addEventListener('submit', e => {
     e.preventDefault();
     const self = false, mail = $('#gMail');
