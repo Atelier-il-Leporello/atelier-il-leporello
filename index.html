@@ -2662,7 +2662,7 @@ async function sendForm(subject, rows, email, files = []) {
   if (email) { fd.append('email', email); fd.append('_replyto', email) }
   rows.forEach(([k, v], i) => { if (k) fd.append(k.replace(/[^\p{L}\p{N} ]/gu, '').trim() || ('campo ' + i), v == null || v === '' ? '—' : String(v)) });
   let tot = 0, sent = true; files.forEach(f => { if (f && tot + f.size <= FS_MAX) { fd.append('attachment', f, f.name); tot += f.size } else if (f) sent = false });
-  const ac = 'AbortController' in window ? new AbortController() : null, tm = setTimeout(() => ac && ac.abort(), 30000);
+  const ac = 'AbortController' in window ? new AbortController() : null, tm = setTimeout(() => ac && ac.abort(), 90000);
   try { const r = await fetch(FS_URL, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, signal: ac && ac.signal });
     const j = await r.json().catch(() => ({})); return { ok: r.ok && String(j.success) === 'true', files: sent } }
   catch (e) { return { ok: false, files: sent } } finally { clearTimeout(tm) }
