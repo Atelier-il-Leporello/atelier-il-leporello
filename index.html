@@ -459,7 +459,7 @@ p{margin:0}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img{
 .app-fl{width:24px;height:24px;color:var(--gold);flex:none}
 .app-t{display:flex;flex-direction:column;line-height:1.15;min-width:0;flex:1}
 .app-t span{display:none}
-.app-t b{font:400 1.5rem/1.1 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app-t b{font:400 1.5rem/1.1 var(--disp);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative;top:3px}
 .app-n{font:500 .8rem var(--sans);letter-spacing:.1em;color:var(--mute);font-variant-numeric:tabular-nums}
 .app-x{width:34px;height:34px;border-radius:50%;border:1px solid rgba(244,239,228,.45);background:none;position:relative;flex:none;cursor:pointer}
 .app-x i::before,.app-x i::after{content:"";position:absolute;left:50%;top:50%;width:13px;height:1.5px;background:var(--cream);transform:translate(-50%,-50%) rotate(45deg)}.app-x i::after{transform:translate(-50%,-50%) rotate(-45deg)}
@@ -1544,9 +1544,9 @@ a.brand.brand{flex-direction:column;align-items:stretch;gap:5px}
 .st-bar .n{width:30px;height:30px;font-size:.92rem}
 @media (max-width:900px){.app .cfg{gap:0;row-gap:0}.app .steps,.app .steps:first-child{padding-top:0}.app-body{padding-top:0}.st-bar{padding-top:12px}}
 /* il fiore che ruota sta all'inizio della home (dietro testi e foto), un poco più presente */
-.vt .bigflower{top:46%;z-index:0;color:rgba(232,187,94,.3)}
+.vt .bigflower{top:46%;z-index:0;width:min(175vh,1500px);color:rgba(232,187,94,.1)}
 .vt-in{position:relative;z-index:1}
-@media (max-width:900px){.vt .bigflower{top:40%;width:min(120vw,720px)}}
+@media (max-width:900px){.vt .bigflower{top:40%;width:min(165vw,1000px)}}
 /* lo scaffale in home ha lo stesso sfondo della sezione «I lavori» */
 .hero{background:var(--ink);isolation:isolate}
 .hero .fresco{display:none}
