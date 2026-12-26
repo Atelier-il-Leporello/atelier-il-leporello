@@ -1,0 +1,21 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Prova caricamento · Atelier il Leporello</title>
+<style>body{font:18px/1.5 Georgia,serif;background:#3f0d20;color:#F4EFE4;margin:0;padding:28px;max-width:640px}h1{font-weight:400;font-size:26px}button{font:inherit;background:#E9B54A;color:#3f0d20;border:0;border-radius:999px;padding:14px 26px;margin:8px 0}pre{white-space:pre-wrap;word-break:break-all;background:rgba(0,0,0,.25);padding:14px;border-radius:8px;font-size:14px}.ok{color:#bfe6a8}.ko{color:#ffb4a8}</style></head><body>
+<h1>Prova del caricamento su Drive</h1>
+<p>Tocca il pulsante: mando un piccolo PDF di prova allo script dell'atelier e qui sotto compare il risultato. Poi manda uno screenshot di questa pagina a Claude.</p>
+<button id="go">Fai la prova</button>
+<p id="st"></p><pre id="out" hidden></pre>
+<script>
+const URL_SCRIPT='https://script.google.com/macros/s/AKfycbyVrqqSLsG0eV0WkF22qJPzvsmSZ9Wsk8foUo0-oGCGzuccKeSlGZtjKEsPXvownfA/exec';
+const pdf='%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj 3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\ntrailer<</Root 1 0 R>>\n%%EOF';
+go.onclick=()=>{st.textContent='Invio in corso…';st.className='';out.hidden=true;go.disabled=true;
+ const t0=Date.now(),x=new XMLHttpRequest();x.open('POST',URL_SCRIPT);x.setRequestHeader('Content-Type','text/plain;charset=utf-8');x.timeout=120000;
+ const end=(ok,msg,raw)=>{go.disabled=false;st.textContent=msg;st.className=ok?'ok':'ko';out.hidden=false;out.textContent='Secondi: '+((Date.now()-t0)/1000).toFixed(1)+'\nStato HTTP: '+x.status+'\n\n'+String(raw||'').slice(0,1500)};
+ x.onload=()=>{let j=null;try{j=JSON.parse(x.responseText)}catch(e){}
+  if(j&&j.ok)end(true,'✓ Funziona: il file di prova è nella cartella «Partiture dal sito» del Drive.',x.responseText);
+  else if(j)end(false,'✗ Lo script risponde ma con un errore (vedi sotto).',x.responseText);
+  else end(false,'✗ Lo script non risponde come previsto (forse manca l\'autorizzazione).',x.responseText.replace(/<[^>]*>/g,' ').replace(/\s+/g,' '))};
+ x.onerror=()=>end(false,'✗ La richiesta è stata bloccata dal browser (di solito: script non autorizzato o accesso non «Chiunque»).','');
+ x.ontimeout=()=>end(false,'✗ Nessuna risposta in 2 minuti.','');
+ x.send(JSON.stringify({name:'PROVA-dal-telefono.pdf',type:'application/pdf',who:'prova',data:btoa(pdf)}));};
+</script></body></html>
