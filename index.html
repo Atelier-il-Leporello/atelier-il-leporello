@@ -2660,7 +2660,7 @@ const FS_URL = 'https://formsubmit.co/ajax/legatoriailleporello@gmail.com', FS_M
    UP_URL = indirizzo della «app web» Google Apps Script dell'atelier (codice in tools/caricamento-drive.gs).
    Vuoto = funzione spenta: i PDF oltre 5 MB si mandano con un link, come prima. Il file finisce nella cartella
    «Partiture dal sito» del Drive di legatoriailleporello, visibile solo all'atelier; nella mail arriva il link. */
-const UP_URL = '', UP_MAX = 35 * 1048576;
+const UP_URL = 'https://script.google.com/macros/s/AKfycbyVrqqSLsG0eV0WkF22qJPzvsmSZ9Wsk8foUo0-oGCGzuccKeSlGZtjKEsPXvownfA/exec', UP_MAX = 35 * 1048576;
 function uploadDrive(file, who, onp) {
   return new Promise(res => {
     const rd = new FileReader();
