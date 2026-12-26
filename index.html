@@ -2094,6 +2094,7 @@ html{font-synthesis-weight:none}
     <p class="lead rv">Una gift card digitale: arriva via email, nel giorno che scegli. Chi la riceve viene a comporre il suo libro, o a cucirne uno con me in bottega.</p>
     <div class="gift-grid">
       <form class="gift-form rv" id="giftForm" novalidate aria-label="Componi la gift card">
+        <input class="sr" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <fieldset><legend>Cosa regali</legend>
           <div class="g-types">
             <label class="gt"><input type="radio" name="gtype" value="val" checked><span><b>Un valore</b><small>Da spendere su qualunque libro.</small></span></label>
@@ -2269,6 +2270,7 @@ html{font-synthesis-weight:none}
 
       <!-- scelte + modulo -->
       <form class="steps" id="form" novalidate aria-label="Configuratore e richiesta">
+        <input class="sr" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="st-bar" id="stBar"><button type="button" class="st-b" id="stPrev" aria-label="Passo precedente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="n" id="stN" aria-hidden="true">1</span><span id="stT" aria-hidden="true">Formato</span><button type="button" class="st-b" id="stNext" aria-label="Passo successivo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><span class="st-pg" id="stPg" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
         <fieldset class="step" id="s-fmt">
           <legend>Formato</legend>
@@ -2406,6 +2408,7 @@ html{font-synthesis-weight:none}
       </div>
 
       <form class="steps" id="bForm" novalidate aria-label="Configuratore del Baton Case">
+        <input class="sr" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="st-bar" aria-hidden="true"><span class="n" id="bStN">1</span><span id="bStT">La forma</span></div>
 
         <fieldset class="step" id="b-1">
@@ -2502,6 +2505,7 @@ html{font-synthesis-weight:none}
   </header>
   <div class="app-body" id="rBody">
     <form class="sc-paper" id="rform" novalidate aria-label="Scheda di restauro">
+        <input class="sr" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="sc-head"><span class="sc-s">il Leporello</span><b>Scheda di restauro</b></div>
 
       <div class="sc-row"><label class="sc-k" for="rTitle">Opera</label><div class="sc-two"><input class="sc-in" id="rTitle" type="text" maxlength="60" placeholder="Titolo, o come lo chiami" autocomplete="off"><input class="sc-in" id="rYear" type="text" maxlength="24" placeholder="Anno" aria-label="Anno" autocomplete="off"></div></div>
@@ -2679,7 +2683,8 @@ const FS_OFF = location.protocol === 'file:' || /(^|\.)(claude\.ai|claudeusercon
 const UP_ON = !!UP_URL && !FS_OFF;
 async function sendForm(subject, rows, email, files = []) {
   if (FS_OFF || !window.fetch || !window.FormData) return { ok: false, files: false };
-  const fd = new FormData(); fd.append('_subject', subject); fd.append('_template', 'table'); fd.append('_captcha', 'false'); fd.append('_honey', '');
+  const fd = new FormData(); fd.append('_subject', subject); fd.append('_template', 'table'); fd.append('_captcha', 'false');
+  const honey = [...document.querySelectorAll('input[name="_honey"]')].find(el => el.value.trim()); fd.append('_honey', honey ? honey.value : '');
   if (email) { fd.append('email', email); fd.append('_replyto', email) }
   rows.forEach(([k, v], i) => { if (k) fd.append(k.replace(/[^\p{L}\p{N} ]/gu, '').trim() || ('campo ' + i), v == null || v === '' ? '—' : String(v)) });
   let tot = 0, sent = true; files.forEach(f => { if (f && tot + f.size <= FS_MAX) { fd.append('attachment', f, f.name); tot += f.size } else if (f) sent = false });
