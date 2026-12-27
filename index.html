@@ -1531,6 +1531,11 @@ a.brand.brand{flex-direction:column;align-items:stretch;gap:5px}
 @media (max-width:480px){.vt .h1-bot{font-size:clamp(1.5rem,7vw,1.85rem)}.vt .cta .mag{padding:12px 16px;font-size:.78rem}}
 /* foto che scorrono: si possono aprire (cartella del libro) */
 .vt-f{cursor:pointer}
+/* seconda fila della vetrina: tutto diviso per il numero aureo (altezza, distanze, didascalia) */
+.vt-trk.vt-trk2{--vth:clamp(142px,min(32.1vh,27.2vw),358px);gap:clamp(7px,1vw,14px);padding-top:0;margin-top:clamp(-4px,-.3vh,0px)}
+.vt-trk2 .vt-f{border-radius:2px;box-shadow:0 16px 32px -16px rgba(0,0,0,.8),0 0 0 1px rgba(244,239,228,.12)}
+.vt-trk2 .vt-f figcaption{padding:22px 9px 7px;font-size:.78rem}
+@media (max-width:900px){.vt-trk.vt-trk2{--vth:clamp(124px,26.6svh,247px)}}
 .vt-f:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 .vt-f img{transition:transform .9s var(--e)}
 @media (hover:hover){.vt-f:hover img{transform:scale(1.035)}.vt-f:hover figcaption{color:var(--gold)}}
@@ -1805,6 +1810,21 @@ html{font-synthesis-weight:none}
         <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/carmen-08.jpg" width="1400" height="933" alt="Carmen: il toro nero con la foglia d&#x27;oro" decoding="async" draggable="false"><figcaption>Carmen</figcaption></figure>
         <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/sonnambula-01.jpg" width="1400" height="934" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
         <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/tabarro-04.jpg" width="1400" height="933" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+      </div>
+      <div class="vt-trk vt-trk2" id="vtTrk2" tabindex="0" role="group" aria-roledescription="carosello" aria-label="Altre foto delle legature: scorri di lato">
+        <figure class="vt-f" style="--ar:1.5005"><img src="img/lav/norma-06.jpg" width="1400" height="933" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img src="img/lav/boheme-08.jpg" width="1600" height="1067" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img src="img/lav/carmen-02.jpg" width="1400" height="933" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/corsaro-02.jpg" width="1400" height="934" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/tabarro-01.jpg" width="1400" height="933" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/sonnambula-04.jpg" width="1600" height="1067" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/nerone-04-vt.jpg" width="1400" height="933" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/norma-07.jpg" width="1400" height="934" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/boheme-14-vt.jpg" width="1400" height="933" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/carmen-03.jpg" width="1400" height="933" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/corsaro-03.jpg" width="1600" height="1067" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/tabarro-02.jpg" width="1400" height="933" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
+        <figure class="vt-f" style="--ar:1.5005"><img data-src="img/lav/sonnambula-05.jpg" width="1600" height="1067" alt="Foto di un libro rilegato a mano" decoding="async" draggable="false"></figure>
       </div>
     </div>
   </div>
@@ -2915,9 +2935,9 @@ if (EN) {
 
 /* vetrina in cima alla home: scorre piano e senza fine. Se la tocchi o la trascini la muovi a tuo piacere;
    dopo un attimo da quando smetti riparte da sola, accelerando con dolcezza (mai con «riduci animazioni») */
-(function () {
-  const trk = $('#vtTrk'); if (!trk) return;
-  const VT_SPEED = 42, IDLE = 150, EASE = .35;                  // px al secondo · attesa dopo l'ultimo gesto (ms) · costante di accelerazione (s)
+[['#vtTrk', 1, 42], ['#vtTrk2', -1, 42 / 1.618]].forEach(([sel, DIR, VT_SPEED]) => {   // la seconda fila, più piccola in proporzione aurea, scorre al contrario e più piano
+  const trk = $(sel); if (!trk) return;
+  const IDLE = 150, EASE = .35;                  // px al secondo · attesa dopo l'ultimo gesto (ms) · costante di accelerazione (s)
   const orig = $$('.vt-f', trk), clone = () => orig.map(f => { const c = f.cloneNode(true); c.setAttribute('aria-hidden', 'true'); const i = c.querySelector('img'); if (i) i.alt = ''; return c });
   const pre = clone(), post = clone();                           // una copia prima e una dopo: il giro non ha né inizio né fine
   pre.forEach(c => trk.insertBefore(c, orig[0])); post.forEach(c => trk.append(c));
@@ -2956,11 +2976,11 @@ if (EN) {
     // si muove solo se è in vista, la scheda è aperta, siamo in home, nessuno la tocca e non c'è il focus da tastiera (pausa)
     const go = !reduce && seen && !document.hidden && !document.getElementById('lb').classList.contains('open') && home() && !down && !drag && t >= idleAt && !trk.matches(':focus-visible');
     v += ((go ? VT_SPEED : 0) - v) * (1 - Math.exp(-dt / EASE));    // accelera e rallenta dolcemente
-    if (go || v > .3) { pos += v * dt; lastSet = pos; trk.scrollLeft = pos; lastSet = trk.scrollLeft }
+    if (go || v > .3) { pos += v * dt * DIR; lastSet = pos; trk.scrollLeft = pos; lastSet = trk.scrollLeft }
     if (!down && !drag && t - touched > 260) { const d = wrap(); if (d) { pos += d; lastSet = trk.scrollLeft } }
   }
   wake(); document.addEventListener('visibilitychange', wake); ['pointerdown', 'touchstart', 'wheel', 'scroll'].forEach(ev => trk.addEventListener(ev, wake, { passive: true }));
-})();
+});
 
 /* tastiera sul telefono: quando si tocca un campo da scrivere, la pagina (o il pannello) scorre
    finché il campo non è ben visibile sopra la tastiera e sotto l'anteprima fissa in alto */
@@ -3160,8 +3180,8 @@ addEventListener('keydown', e => {
   else if (e.key === 'Tab') { const f = $$('button', lb).filter(b => !b.disabled); const a = f[0], z = f[f.length - 1]; if (e.shiftKey && document.activeElement === a) { e.preventDefault(); z.focus() } else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus() } }
 });
 /* le foto che scorrono in home: un clic apre la cartella fotografica di quel libro */
-(function () {
-  const trk = $('#vtTrk'); if (!trk) return;
+['#vtTrk', '#vtTrk2'].forEach(sel => {
+  const trk = $(sel); if (!trk) return;
   const figs = $$('.vt-f', trk);
   // il titolo del libro: la didascalia, oppure (foto senza didascalia) il libro che contiene quella foto
   const figId = f => { const im = $('img', f); return im ? (((im.getAttribute('src') || im.dataset.src || '').match(/([^/]+)\.jpg$/) || [])[1] || '') : '' };
@@ -3175,7 +3195,7 @@ addEventListener('keydown', e => {
   const open = (f, x, y) => { const t = figTitle(f); if (!t) return; const id = figId(f); openBookLB(t, id && id.replace(/-vt$/, ''), x, y) };
   trk.addEventListener('click', e => { if (!armed) return; armed = false; if (moved > 8) return; const f = figAt(e); if (f) open(f, e.clientX, e.clientY) });
   trk.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('vt-f')) { e.preventDefault(); const r = e.target.getBoundingClientRect(); open(e.target, r.left + r.width / 2, r.top + r.height / 2) } });
-})();
+});
 
 (function () { let sx = null; const s = $('#lbs'); s.addEventListener('pointerdown', e => { sx = e.clientX }); s.addEventListener('pointerup', e => { if (sx != null && Math.abs(e.clientX - sx) > 50) showLB(cur + (e.clientX < sx ? 1 : -1)); sx = null }) })();
 
